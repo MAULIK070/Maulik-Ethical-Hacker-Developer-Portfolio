@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maulik | Ethical Hacker & Developer Portfolio</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Poppins and Orbitron fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Configuration for Tailwind */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-blue': 'rgba(0, 255, 255, 1)', /* Cyan */
+                        'neon-green': 'rgba(128, 255, 0, 1)', /* Lime */
+                        'bg-dark': '#0a0a0a',
+                        'card-dark': '#111111',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-blue-glow': '0 0 10px rgba(0, 255, 255, 0.6), 0 0 20px rgba(0, 255, 255, 0.3)',
+                        'neon-green-glow': '0 0 10px rgba(128, 255, 0, 0.6), 0 0 20px rgba(128, 255, 0, 0.3)',
+                    }
+                }
+            }
+        }
+
+        /* --- Custom CSS for Cyber Aesthetics and Animations --- */
+
+        body {
+            background-color: #0a0a0a;
+            color: #e5e7eb; /* Light gray text */
+            font-family: 'Poppins', sans-serif;
+            /* Hide scrollbar for a cleaner look, optional */
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        body::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        /* Animated Background (Subtle Gradient/Wave Effect) */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 255, 255, 0.05), rgba(128, 255, 0, 0.05), rgba(0, 0, 0, 0.1));
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Typing Effect for Hero Text */
+        .typing-container {
+            border-right: 0.15em solid #00ffff; /* The cursor */
+            white-space: nowrap;
+            overflow: hidden;
+            letter-spacing: 0.1em;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #00ffff; }
+        }
+
+        /* Visibility Class for Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Skill Bar Animation */
+        .skill-bar {
+            height: 8px;
+            background-color: #1a1a1a;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, #00ffff, #80ff00);
+            border-radius: 4px;
+            transition: width 2s ease-out;
+            box-shadow: 0 0 5px #00ffff, 0 0 5px #80ff00;
+        }
+
+        /* Hover Effect for Project Cards */
+        .project-card-container {
+            perspective: 1000px;
+        }
+
+        .project-card {
+            transition: transform 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) rotateX(2deg) scale(1.03);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2), 0 0 5px rgba(128, 255, 0, 0.3);
+        }
+
+        /* Sticky Nav Style */
+        .sticky-nav {
+            backdrop-filter: blur(10px);
+            background-color: rgba(10, 10, 10, 0.9);
+        }
+
+    </style>
+</head>
+<body class="bg-bg-dark font-sans scroll-smooth">
+
+    <!-- Sticky Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition duration-300">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-display font-bold text-neon-blue transition duration-300 hover:text-neon-green">
+                MAULIK<span class="text-neon-green">.CYBER</span>
+            </a>
+            <div class="hidden md:flex space-x-8 font-semibold">
+                <a href="#hero" class="nav-link text-gray-400 hover:text-neon-blue transition duration-300 active-link">Home</a>
+                <a href="#about" class="nav-link text-gray-400 hover:text-neon-blue transition duration-300">About</a>
+                <a href="#projects" class="nav-link text-gray-400 hover:text-neon-blue transition duration-300">Projects</a>
+                <a href="#services" class="nav-link text-gray-400 hover:text-neon-blue transition duration-300">Services</a>
+                <a href="#contact" class="nav-link text-gray-400 hover:text-neon-blue transition duration-300">Contact</a>
+            </div>
+            <!-- Mobile Menu Button (Placeholder for JS toggle) -->
+            <button id="mobile-menu-btn" class="md:hidden text-neon-blue focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden absolute w-full bg-bg-dark border-t border-gray-700">
+            <a href="#hero" class="nav-link block px-4 py-2 text-gray-300 hover:bg-card-dark hover:text-neon-blue active-link">Home</a>
+            <a href="#about" class="nav-link block px-4 py-2 text-gray-300 hover:bg-card-dark hover:text-neon-blue">About</a>
+            <a href="#projects" class="nav-link block px-4 py-2 text-gray-300 hover:bg-card-dark hover:text-neon-blue">Projects</a>
+            <a href="#services" class="nav-link block px-4 py-2 text-gray-300 hover:bg-card-dark hover:text-neon-blue">Services</a>
+            <a href="#contact" class="nav-link block px-4 py-2 text-gray-300 hover:bg-card-dark hover:text-neon-blue">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+            <div class="hero-bg"></div> <!-- Animated background -->
+            <div class="container mx-auto px-4 text-center relative z-10 animate-on-scroll">
+                <p class="text-xl md:text-2xl text-neon-green mb-4 font-display">Hello, I'm</p>
+                <h1 class="text-5xl md:text-8xl font-bold text-white mb-6 font-display">Maulik R.Limbasiya</h1>
+                <!-- Typing Text Container -->
+                <p id="typing-text" class="text-2xl md:text-4xl text-neon-blue font-mono mx-auto w-fit"></p>
+                <p class="mt-8 text-lg max-w-3xl mx-auto text-gray-300">
+                    I’m passionate about **cybersecurity**, ethical hacking, and building secure, scalable web and mobile applications with creativity and precision.
+                </p>
+
+                <div class="mt-12 space-x-4">
+                    <a href="#contact" class="inline-block px-8 py-3 bg-neon-blue text-bg-dark font-semibold rounded-full transition duration-300 hover:bg-white hover:shadow-neon-blue-glow transform hover:scale-105">
+                        Hire Me
+                    </a>
+                    <a href="maulik_cv.pdf" download class="inline-block px-8 py-3 border border-neon-green text-neon-green font-semibold rounded-full transition duration-300 hover:bg-neon-green hover:text-bg-dark hover:shadow-neon-green-glow transform hover:scale-105">
+                        Download CV
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Section -->
+        <section id="about" class="py-20 md:py-32">
+            <div class="container mx-auto px-4">
+                <h2 class="section-title text-4xl font-display text-neon-blue text-center mb-16 animate-on-scroll">
+                    01. About Me
+                </h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/3 animate-on-scroll" style="transition-delay: 0.2s;">
+                        <!-- Placeholder for Profile Image -->
+                        <div class="w-64 h-64 mx-auto bg-gray-700 rounded-full border-4 border-neon-green p-1 shadow-neon-green-glow overflow-hidden">
+                            <img src="E:\Maulik-portfolio\image\maulik-pf.jpg" alt="Maulik Profile" class="w-full h-full object-cover rounded-full">
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 animate-on-scroll" style="transition-delay: 0.4s;">
+                        <p class="text-gray-300 leading-relaxed mb-8 text-lg">
+                            My journey began at the intersection of creation and defense. As an **Ethical Hacker** and **Network Security Expert**, I thrive on understanding complex systems and identifying vulnerabilities before malicious actors do. Simultaneously, my passion for **Web & App Development** allows me to build robust, scalable applications that are secure by design.
+                            <br><br>
+                            I believe the best defense is a strong offense combined with solid engineering. I utilize modern frameworks and methodologies, always pushing for efficiency, cleanliness, and security in every line of code and every penetration test.
+                        </p>
+                        <h3 class="text-2xl font-display text-neon-blue mb-6">Skills & Expertise</h3>
+                        <!-- Skill Bars -->
+                        <div class="space-y-4">
+                            <div class="skill-item" data-skill-level="95">
+                                <span class="text-gray-400">Ethical Hacking & Pentesting</span>
+                                <div class="skill-bar mt-1"><div class="skill-level" style="width: 0%;"></div></div>
+                            </div>
+                            <div class="skill-item" data-skill-level="90">
+                                <span class="text-gray-400">Network Security Auditing</span>
+                                <div class="skill-bar mt-1"><div class="skill-level" style="width: 0%;"></div></div>
+                            </div>
+                            <div class="skill-item" data-skill-level="85">
+                                <span class="text-gray-400">Web Development (Full Stack)</span>
+                                <div class="skill-bar mt-1"><div class="skill-level" style="width: 0%;"></div></div>
+                            </div>
+                            <div class="skill-item" data-skill-level="80">
+                                <span class="text-gray-400">App Development (Mobile)</span>
+                                <div class="skill-bar mt-1"><div class="skill-level" style="width: 0%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Services Section -->
+        <section id="services" class="py-20 md:py-32 bg-card-dark">
+            <div class="container mx-auto px-4">
+                <h2 class="section-title text-4xl font-display text-neon-blue text-center mb-16 animate-on-scroll">
+                    02. Core Services
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Service Card 1 (LLM Integration Added) -->
+                    <div class="service-card p-6 rounded-xl border border-gray-800 bg-bg-dark transition duration-500 hover:border-neon-blue hover:shadow-neon-blue-glow/30 animate-on-scroll">
+                        <svg class="w-10 h-10 text-neon-blue mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                        <h3 class="text-xl font-display text-white mb-3">Ethical Hacking & PT</h3>
+                        <p class="text-gray-400 text-sm mb-4">Proactive penetration testing, vulnerability assessments, and secure code reviews to harden your applications.</p>
+                        <button id="generate-scenario-btn" class="mt-4 text-sm font-semibold text-bg-dark bg-neon-blue px-3 py-1 rounded-full hover:bg-white transition duration-200">
+                            ✨ Generate Scenario Example
+                        </button>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="service-card p-6 rounded-xl border border-gray-800 bg-bg-dark transition duration-500 hover:border-neon-green hover:shadow-neon-green-glow/30 animate-on-scroll" style="transition-delay: 0.1s;">
+                        <svg class="w-10 h-10 text-neon-green mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.5 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.5-3-9s1.343-9 3-9"/></svg>
+                        <h3 class="text-xl font-display text-white mb-3">Network Security Auditing</h3>
+                        <p class="text-gray-400 text-sm">Comprehensive assessment of network architecture, firewalls, and protocols to eliminate intrusion points.</p>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="service-card p-6 rounded-xl border border-gray-800 bg-bg-dark transition duration-500 hover:border-neon-blue hover:shadow-neon-blue-glow/30 animate-on-scroll" style="transition-delay: 0.2s;">
+                        <svg class="w-10 h-10 text-neon-blue mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-0.75-3M3 17h18M5 17a2 2 0 012-2h10a2 2 0 012 2M12 9v5m-4-2h8"/></svg>
+                        <h3 class="text-xl font-display text-white mb-3">Website Development</h3>
+                        <p class="text-gray-400 text-sm">Building fast, responsive, and robust websites with a focus on modern security standards and user experience.</p>
+                    </div>
+
+                    <!-- Service Card 4 -->
+                    <div class="service-card p-6 rounded-xl border border-gray-800 bg-bg-dark transition duration-500 hover:border-neon-green hover:shadow-neon-green-glow/30 animate-on-scroll" style="transition-delay: 0.3s;">
+                        <svg class="w-10 h-10 text-neon-green mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        <h3 class="text-xl font-display text-white mb-3">App Development</h3>
+                        <p class="text-gray-400 text-sm">Developing high-performance, cross-platform mobile applications with security woven into the core architecture.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Projects Section -->
+        <section id="projects" class="py-20 md:py-32">
+            <div class="container mx-auto px-4">
+                <h2 class="section-title text-4xl font-display text-neon-blue text-center mb-16 animate-on-scroll">
+                    03. Selected Projects
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Project Card 1 -->
+                    <div class="project-card-container animate-on-scroll">
+                        <div class="project-card bg-card-dark rounded-xl overflow-hidden border border-gray-800">
+                            <img src="https://placehold.co/400x250/0f172a/00ffff?text=SecOps+Dashboard" alt="Project Image 1" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-display text-neon-blue mb-2">SecureOps Dashboard</h3>
+                                <p class="text-gray-400 text-sm mb-4">A real-time security operations dashboard integrating threat intelligence feeds and vulnerability tracking.</p>
+                                <a href="#" class="text-neon-green font-semibold hover:underline flex items-center">
+                                    View Project
+                                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2 -->
+                    <div class="project-card-container animate-on-scroll" style="transition-delay: 0.2s;">
+                        <div class="project-card bg-card-dark rounded-xl overflow-hidden border border-gray-800">
+                            <img src="https://placehold.co/400x250/0f172a/80ff00?text=Web+App+Fuzzer" alt="Project Image 2" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-display text-neon-green mb-2">Custom Web Fuzzer Tool</h3>
+                                <p class="text-gray-400 text-sm mb-4">Developed a Python-based fuzzing tool to discover edge-case input validation bugs in APIs and web forms.</p>
+                                <a href="#" class="text-neon-green font-semibold hover:underline flex items-center">
+                                    View Project
+                                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3 -->
+                    <div class="project-card-container animate-on-scroll" style="transition-delay: 0.4s;">
+                        <div class="project-card bg-card-dark rounded-xl overflow-hidden border border-gray-800">
+                            <img src="https://placehold.co/400x250/0f172a/00ffff?text=P2P+Chat+App" alt="Project Image 3" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-display text-neon-blue mb-2">E2E Encrypted Chat App</h3>
+                                <p class="text-gray-400 text-sm mb-4">A mobile application built with React Native focusing on strong end-to-end encryption protocols.</p>
+                                <a href="#" class="text-neon-green font-semibold hover:underline flex items-center">
+                                    View Project
+                                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact Section -->
+        <section id="contact" class="py-20 md:py-32 bg-card-dark">
+            <div class="container mx-auto px-4">
+                <h2 class="section-title text-4xl font-display text-neon-green text-center mb-16 animate-on-scroll">
+                    04. Get In Touch
+                </h2>
+
+                <div class="max-w-xl mx-auto animate-on-scroll">
+                    <p class="text-center text-gray-300 mb-8">
+                        Ready to secure your network or build the next big, secure app? Send me a message, and let's collaborate on your next challenge.
+                    </p>
+
+                    <!-- Contact Form -->
+                    <form id="contact-form" class="space-y-6 p-8 bg-bg-dark rounded-xl border border-gray-800 shadow-xl shadow-neon-green-glow/10">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:border-neon-blue focus:ring-1 focus:ring-neon-blue outline-none transition duration-200">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:border-neon-blue focus:ring-1 focus:ring-neon-blue outline-none transition duration-200">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:border-neon-blue focus:ring-1 focus:ring-neon-blue outline-none transition duration-200"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-neon-green text-bg-dark font-semibold rounded-lg transition duration-300 hover:bg-white hover:shadow-neon-green-glow transform hover:scale-[1.01]">
+                            Send Encrypted Message
+                        </button>
+                        <p id="form-message" class="text-center text-sm mt-4 hidden"></p>
+                    </form>
+
+                    <!-- Social Icons (Load Font Awesome for icons) -->
+                    <div class="mt-12 flex justify-center space-x-6">
+                        <a href="https://linkedin.com/in/maulik" target="_blank" class="text-neon-blue hover:text-neon-green transition duration-300 transform hover:scale-125">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.965v16h4.965v-8.156c0-4.14 5.2-3.823 5.2 0v8.156h4.981v-10.966c0-5.719-2.924-8.303-7.072-8.303-3.269 0-5.185 1.705-6.074 3.32v-2.738h-4.965c.01 1.416 0 16 0 16h5v-5.244c0-1.284.234-2.274 1.534-2.274 1.3 0 1.637 1.002 1.637 2.222v5.296h4.965v-8.239c0-5.235-4.54-5.207-6.046 0"/></svg>
+                        </a>
+                        <a href="https://github.com/maulik" target="_blank" class="text-neon-blue hover:text-neon-green transition duration-300 transform hover:scale-125">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.38 3.513 9.947 8.414 11.533.615.114.84-.236.84-.523 0-.256-.009-1.045-.015-2.04c-3.37.737-4.088-1.62-4.088-1.62-.55-1.39-1.34-1.758-1.34-1.758-1.096-.748.083-.733.083-.733 1.21.083 1.848 1.238 1.848 1.238 1.07 1.84 2.804 1.307 3.488.998.107-.775.419-1.307.763-1.608-2.656-.301-5.462-1.328-5.462-5.91 0-1.31.464-2.38 1.222-3.22-.122-.303-.53-1.52.115-3.176 0 0 .997-.32 3.267 1.238 1.01-.282 2.08-.423 3.14-.428 1.06.005 2.13.146 3.14.428 2.27-1.558 3.266-1.238 3.266-1.238.646 1.656.238 2.873.115 3.176.758.84 1.22 1.91 1.22 3.22 0 4.592-2.809 5.606-5.475 5.908.43.37.82 1.107.82 2.23 0 1.608-.015 2.898-.015 3.291 0 .287.22.637.846.522 4.898-1.587 8.406-6.157 8.406-11.532 0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://instagram.com/maulik" target="_blank" class="text-neon-blue hover:text-neon-green transition duration-300 transform hover:scale-125">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.24.16 4.79.93 5.468 1.287.873.468 1.458 1.047 1.933 1.517.478.47.887 1.025 1.222 1.705.337.68.533 1.748.537 3.327l.004 1.26c0 1.579-.02 2.646-.07 3.37-.16 3.24-.93 4.79-1.288 5.468-.468.873-1.047 1.458-1.517 1.933-.47.477-.887-1.025-1.222-1.705-.337-.68-.533-1.748-.537-3.327l-.004-1.26c0-1.579.02-2.646.07-3.37.16-3.24.93-4.79 1.288-5.468.468-.873 1.047-1.458 1.517-1.933.47-.47.887-1.025 1.222-1.705.337-.68.533-1.748.537-3.327l.004-1.26zm2.345-4.771l-.101-.006c-1.572-.07-3.69-.12-4.66-.12h-1.34c-.97 0-3.085.05-4.656.12l-.101.006c-1.57.07-2.67.36-3.77.79-.88.34-1.55.77-2.22 1.44-.67.67-.93 1.34-1.44 2.22-.43 1.1-.72 2.2-.79 3.77l-.006.1c-.07 1.57-.12 3.68-.12 4.65v1.34c0 .97.05 3.085.12 4.656l.006.101c.07 1.57.36 2.67.79 3.77.34.88.77 1.55 1.44 2.22.67.67 1.34.93 2.22 1.44 1.1.43 2.2.72 3.77.79l.1.006c1.57.07 3.68.12 4.65.12h1.34c.97 0 3.085-.05 4.656-.12l.101-.006c1.57-.07 2.67-.36 3.77-.79.88-.34 1.55-.77 2.22-1.44.67-.67 1.34-.93 2.22-1.44-1.1-.43-2.2-.72-3.77-.79l-.1-.006zM12 9.5c1.38 0 2.5 1.12 2.5 2.5s-1.12 2.5-2.5 2.5-2.5-1.12-2.5-2.5 1.12-2.5 2.5-2.5zm0 2.5c0 1.944-1.556 3.5-3.5 3.5s-3.5-1.556-3.5-3.5 1.556-3.5 3.5-3.5 3.5 1.556 3.5 3.5zm7-4.5c0 .663-.537 1.2-1.2 1.2s-1.2-.537-1.2-1.2.537-1.2 1.2-1.2 1.2.537 1.2 1.2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-8 bg-bg-dark border-t border-gray-900 text-center text-gray-500 text-sm">
+        &copy; 2025 Maulik. Built with Cyber Precision.
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 p-3 bg-neon-blue rounded-full text-bg-dark shadow-lg shadow-neon-blue-glow/50 transition duration-300 opacity-0 transform scale-0 hover:scale-110">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <!-- LLM Response Modal -->
+    <div id="llm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-80 transition-opacity duration-300">
+        <div class="bg-card-dark rounded-xl p-6 md:p-10 max-w-xl w-11/12 border border-neon-blue shadow-neon-blue-glow/50 relative transform transition-transform duration-300 scale-90 opacity-0">
+            <button id="close-modal-btn" class="absolute top-3 right-3 text-neon-blue hover:text-white transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h3 id="modal-title" class="text-2xl font-display text-neon-green mb-4 border-b border-gray-700 pb-2"></h3>
+            <div id="modal-content" class="text-gray-300 space-y-4 overflow-y-auto max-h-96">
+                <!-- Content and loading spinner go here -->
+                <div id="modal-loading" class="flex items-center justify-center py-8 hidden">
+                    <svg class="animate-spin h-6 w-6 text-neon-blue mr-3" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                    <span class="text-neon-blue">Generating scenario...</span>
+                </div>
+                <p id="modal-text"></p>
+            </div>
+            <p id="modal-sources" class="mt-4 text-xs text-gray-500 border-t border-gray-800 pt-2"></p>
+        </div>
+    </div>
+
+
+    <!-- --- JavaScript for Animations and Interactions --- -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const typingTextElement = document.getElementById('typing-text');
+            const phrases = [
+                'Ethical Hacker | Network Security Expert',
+                'Web & App Developer'
+            ];
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let speed = 75;
+
+            // Typing Animation Function
+            function typeWriter() {
+                const currentPhrase = phrases[phraseIndex];
+
+                if (isDeleting) {
+                    typingTextElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                    charIndex--;
+                    speed = 40;
+                } else {
+                    typingTextElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                    charIndex++;
+                    speed = 100;
+                }
+
+                if (!isDeleting && charIndex === currentPhrase.length) {
+                    isDeleting = true;
+                    speed = 2000; // Pause at the end
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    speed = 500; // Pause before typing next phrase
+                }
+
+                setTimeout(typeWriter, speed);
+            }
+
+            // --- Scroll Animations (Intersection Observer) ---
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+
+                        // Special logic for skill bars when visible
+                        if (entry.target.classList.contains('skill-item')) {
+                            const level = entry.target.getAttribute('data-skill-level');
+                            const skillBar = entry.target.querySelector('.skill-level');
+                            // Use setTimeout to ensure the transition happens after the visibility class is applied
+                            setTimeout(() => {
+                                skillBar.style.width = level + '%';
+                            }, 500);
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px' // Start animation slightly before section enters viewport
+            });
+
+            document.querySelectorAll('.animate-on-scroll, .skill-item').forEach(el => {
+                observer.observe(el);
+            });
+
+            // --- Navigation and Back-to-Top ---
+            const navbar = document.getElementById('navbar');
+            const backToTopBtn = document.getElementById('back-to-top');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            // Sticky Nav & Scroll Highlight
+            window.addEventListener('scroll', () => {
+                // Sticky Nav
+                if (window.scrollY > 50) {
+                    navbar.classList.add('sticky-nav');
+                } else {
+                    navbar.classList.remove('sticky-nav');
+                }
+
+                // Back to Top Button Visibility
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.add('opacity-100', 'scale-100');
+                    backToTopBtn.classList.remove('opacity-0', 'scale-0');
+                } else {
+                    backToTopBtn.classList.remove('opacity-100', 'scale-100');
+                    backToTopBtn.classList.add('opacity-0', 'scale-0');
+                }
+
+                // Scroll Highlight
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (window.scrollY >= sectionTop - navbar.clientHeight - 50) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(a => {
+                    a.classList.remove('active-link', 'text-neon-green');
+                    a.classList.add('text-gray-400');
+                    if (a.getAttribute('href').includes(current)) {
+                        a.classList.add('active-link', 'text-neon-green');
+                        a.classList.remove('text-gray-400');
+                    }
+                });
+            });
+
+            // Back to Top functionality
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Mobile Menu Toggle
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+
+            // Close mobile menu when a link is clicked
+            document.querySelectorAll('#mobile-menu .nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                });
+            });
+
+
+            // --- Form Submission Handler (Placeholder) ---
+            const contactForm = document.getElementById('contact-form');
+            const formMessage = document.getElementById('form-message');
+
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Simple validation check
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (name === '' || email === '' || message === '') {
+                    formMessage.textContent = 'Please fill out all fields.';
+                    formMessage.className = 'text-center text-sm mt-4 text-red-500';
+                    formMessage.classList.remove('hidden');
+                    return;
+                }
+
+                // Placeholder for actual submission logic (e.g., fetch API)
+                const formData = new FormData(this);
+                // console.log('Form Data:', Object.fromEntries(formData));
+
+                // Simulate success
+                setTimeout(() => {
+                    formMessage.textContent = 'Message sent successfully! I will be in touch soon.';
+                    formMessage.className = 'text-center text-sm mt-4 text-neon-green';
+                    formMessage.classList.remove('hidden');
+                    contactForm.reset();
+                }, 1500);
+
+            });
+
+            // Start typing animation on load
+            typeWriter();
+
+
+            // --- Gemini API Configuration ---
+            const apiKey = ""; // API Key is provided by the environment
+            const modelName = "gemini-2.5-flash-preview-09-2025";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+
+            // Utility for Exponential Backoff
+            async function fetchWithRetry(url, options, maxRetries = 5) {
+                for (let i = 0; i < maxRetries; i++) {
+                    try {
+                        const response = await fetch(url, options);
+                        if (response.status !== 429 && response.ok) {
+                            return response;
+                        }
+                        if (response.status === 429 && i < maxRetries - 1) {
+                            const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            continue;
+                        }
+                        throw new Error(`API call failed with status: ${response.status}`);
+                    } catch (error) {
+                        if (i === maxRetries - 1) throw error;
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    }
+                }
+            }
+            
+            // --- LLM Logic Function ---
+            async function generateSecurityScenario() {
+                const modal = document.getElementById('llm-modal');
+                const modalTitle = document.getElementById('modal-title');
+                const modalText = document.getElementById('modal-text');
+                const modalLoading = document.getElementById('modal-loading');
+                const modalSources = document.getElementById('modal-sources');
+
+                // 1. Show Loading State and Modal
+                modalTitle.textContent = 'Ethical Hacking Scenario Brief';
+                modalText.textContent = '';
+                modalSources.textContent = '';
+                modal.classList.remove('hidden');
+                // Apply animation
+                setTimeout(() => {
+                    modal.querySelector('div').classList.remove('scale-90', 'opacity-0');
+                }, 10);
+                
+                modalLoading.classList.remove('hidden');
+                
+                const userQuery = "Generate a realistic, high-impact security penetration testing scenario for a modern e-commerce platform. Focus on the initial exploit vector, the vulnerability, and the potential business impact. Limit the response to 3 short paragraphs.";
+
+                const systemPrompt = "You are an expert security consultant and ethical hacker. Your goal is to provide concise, structured, and realistic security scenario briefs. Format the output professionally using markdown.";
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    tools: [{ "google_search": {} }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+
+                try {
+                    const response = await fetchWithRetry(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+                    const candidate = result.candidates?.[0];
+
+                    modalLoading.classList.add('hidden');
+
+                    if (candidate && candidate.content?.parts?.[0]?.text) {
+                        const text = candidate.content.parts[0].text;
+                        
+                        // Convert markdown to basic HTML for display
+                        let formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                        formattedText = formattedText.replace(/\n\n/g, '</p><p>');
+                        formattedText = formattedText.replace(/^<p>/, ''); // Remove leading <p> from start
+                        formattedText = formattedText.replace(/<\/p>$/, ''); // Remove trailing </p> from end
+                        formattedText = `<p>${formattedText}</p>`;
+                        
+                        modalText.innerHTML = formattedText;
+                        
+                        // Extract and display sources
+                        let sources = [];
+                        const groundingMetadata = candidate.groundingMetadata;
+                        if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                            sources = groundingMetadata.groundingAttributions
+                                .map(attribution => ({
+                                    uri: attribution.web?.uri,
+                                    title: attribution.web?.title,
+                                }))
+                                .filter(source => source.uri && source.title);
+                        }
+                        
+                        if (sources.length > 0) {
+                            modalSources.textContent = 'Sources used for context: ' + sources.map(s => s.title).join(', ');
+                        } else {
+                            modalSources.textContent = 'No external sources were used for this scenario generation.';
+                        }
+
+                    } else {
+                        modalText.textContent = "Error: Could not generate content. The model returned an empty response or an error.";
+                    }
+
+                } catch (error) {
+                    console.error("Gemini API Error:", error);
+                    modalLoading.classList.add('hidden');
+                    modalText.textContent = `Error: Failed to fetch response due to a network or API issue. Please try again.`;
+                }
+            }
+            
+            // --- Event Listeners for LLM Feature ---
+            const generateButton = document.getElementById('generate-scenario-btn');
+            if (generateButton) {
+                generateButton.addEventListener('click', generateSecurityScenario);
+            }
+
+            const closeModalButton = document.getElementById('close-modal-btn');
+            if (closeModalButton) {
+                closeModalButton.addEventListener('click', () => {
+                    const modal = document.getElementById('llm-modal');
+                    modal.querySelector('div').classList.add('scale-90', 'opacity-0');
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                    }, 300);
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
